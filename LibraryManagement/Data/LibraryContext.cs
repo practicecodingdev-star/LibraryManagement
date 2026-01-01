@@ -1,0 +1,18 @@
+﻿using LibraryManagement.Models.Entities;
+using Microsoft.EntityFrameworkCore;
+namespace LibraryManagement.Data
+{
+    public class LibraryContext : DbContext
+    {
+        public LibraryContext(DbContextOptions options) : base(options)
+        {
+        }
+        public DbSet<User> Users { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<User>().ToTable("Users");
+        }
+    }
+
+}
