@@ -8,10 +8,11 @@ namespace LibraryManagement.Controllers
     public class UserController : ControllerBase
     {
         private readonly IAuthService _authService;
-        public UserController(IAuthService authService)
+        public UserController(IAuthService authService, IUserManagementService userManagementService)
         {
             _authService = authService;
         }
+
         [HttpPost("login")]
         public async Task<IActionResult> Login([FromBody] LoginRequestDTO dto)
         {

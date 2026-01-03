@@ -22,5 +22,9 @@ namespace LibraryManagement.Repositories
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.Username == username);
         }
+        public async Task<int> UpdateLibrarianRole(Guid id)
+        {
+            return await _context.Users.Where(u => u.Id == (id)).ExecuteUpdateAsync(u => u.SetProperty(x => x.Role, UserRole.Librarian));
+        }
     }
 }

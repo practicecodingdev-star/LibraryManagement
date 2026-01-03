@@ -6,5 +6,6 @@ namespace LibraryManagement.Repositories.Interfaces
     {
         Task<User?> GetByUsernameAsync(string username);
         Task AddAsync(User user);
+        Task<int> UpdateLibrarianRole(Guid id);
     }
 }
