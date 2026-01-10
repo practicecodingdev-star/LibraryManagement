@@ -40,7 +40,9 @@ builder.Services.AddAuthorization();
 builder.Services.AddDbContext<LibraryContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("LibraryDatabase")));
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IBookRepository, BookRepository>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IBookService, BookService>();
 builder.Services.AddScoped<IUserManagementService, UserManagementService>();
 builder.Services.AddControllers();
 var app = builder.Build();
