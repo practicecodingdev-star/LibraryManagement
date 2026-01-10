@@ -17,6 +17,15 @@ namespace LibraryManagement.Repositories
 
         public async Task AddBookAsync(BookDTO book)
         {
+            var IsExisted = await _context.Books.AnyAsync(b =>
+                b.Title.ToLower() == book.Title.ToLower() &&
+                b.Author.ToLower() == book.Author.ToLower() &&
+                b.PublishYear == book.PublishYear
+            );
+            if (IsExisted != false)
+            {
+                throw new Exception("Book already exists");
+            }
             var newBook = new Book {
                 Author = book.Author,
                 Title = book.Title,
