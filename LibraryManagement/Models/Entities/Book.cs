@@ -8,7 +8,9 @@
         public int PublishYear { get; set; }
         public int TotalCopies { get; set; }
         public int AvailableCopies { get; set; }
-        public bool IsActive { get; set; } = false;
-        DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public bool IsActive { get; set; } = true;
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public ICollection<Borrow> borrows { get; set; } = new List<Borrow>();
+        public ICollection<Reservation> reservations { get; set; } = new List<Reservation>();
     }
 }

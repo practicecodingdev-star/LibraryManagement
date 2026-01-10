@@ -22,6 +22,36 @@ namespace LibraryManagement.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("BookBorrow", b =>
+                {
+                    b.Property<int>("booksId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("borrowsId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("booksId", "borrowsId");
+
+                    b.HasIndex("borrowsId");
+
+                    b.ToTable("Books_Borrows", (string)null);
+                });
+
+            modelBuilder.Entity("BookReservation", b =>
+                {
+                    b.Property<int>("booksId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("reservationsId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("booksId", "reservationsId");
+
+                    b.HasIndex("reservationsId");
+
+                    b.ToTable("Books_Reservations", (string)null);
+                });
+
             modelBuilder.Entity("LibraryManagement.Models.Entities.Book", b =>
                 {
                     b.Property<int>("Id")
@@ -36,6 +66,9 @@ namespace LibraryManagement.Migrations
 
                     b.Property<int>("AvailableCopies")
                         .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -52,7 +85,128 @@ namespace LibraryManagement.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Books", (string)null);
+                    b.ToTable("Books");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Borrow", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("BorrowedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("DueDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("ReturnedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Borrows");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Fine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Amount")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("BorrowId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsPaid")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BorrowId")
+                        .IsUnique();
+
+                    b.ToTable("Fines");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Notification", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("IsRead")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Notification");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Reservation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTimeOffset>("ExpiredAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset>("ReservedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Reservations");
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Entities.User", b =>
@@ -77,7 +231,94 @@ namespace LibraryManagement.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Users", (string)null);
+                    b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("BookBorrow", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.Book", null)
+                        .WithMany()
+                        .HasForeignKey("booksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LibraryManagement.Models.Entities.Borrow", null)
+                        .WithMany()
+                        .HasForeignKey("borrowsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("BookReservation", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.Book", null)
+                        .WithMany()
+                        .HasForeignKey("booksId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LibraryManagement.Models.Entities.Reservation", null)
+                        .WithMany()
+                        .HasForeignKey("reservationsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Borrow", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.User", "user")
+                        .WithMany("borrows")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("user");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Fine", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.Borrow", "borrow")
+                        .WithOne("fine")
+                        .HasForeignKey("LibraryManagement.Models.Entities.Fine", "BorrowId");
+
+                    b.Navigation("borrow");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Notification", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.User", "user")
+                        .WithMany("notifications")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("user");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Reservation", b =>
+                {
+                    b.HasOne("LibraryManagement.Models.Entities.User", "user")
+                        .WithMany("reservations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("user");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.Borrow", b =>
+                {
+                    b.Navigation("fine")
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.Entities.User", b =>
+                {
+                    b.Navigation("borrows");
+
+                    b.Navigation("notifications");
+
+                    b.Navigation("reservations");
                 });
 #pragma warning restore 612, 618
         }
