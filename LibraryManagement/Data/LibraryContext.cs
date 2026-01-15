@@ -12,7 +12,7 @@ namespace LibraryManagement.Data
         public DbSet<Borrow> Borrows { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
         public DbSet<Fine> Fines { get; set; }
-
+        public DbSet<Notification> notifications { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<User>().HasMany(u => u.borrows).

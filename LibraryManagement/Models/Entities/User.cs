@@ -12,7 +12,7 @@
         public string Username { get; set; }
         public string PasswordHash { get; set; }
         public UserRole Role { get; set; } = UserRole.Customer;
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
         public ICollection<Borrow> borrows { get; set; } = new List<Borrow>();
         public ICollection<Reservation> reservations { get; set; } = new List<Reservation>();
         public ICollection<Notification> notifications { get; set; } = new List<Notification>();

@@ -10,7 +10,7 @@
     {
         public int Id { get; set; }
         public Guid UserId { get; set; }
-        public DateTime BorrowedAt { get; set; } = DateTime.UtcNow;
+        public DateTimeOffset BorrowedAt { get; set; } = DateTimeOffset.UtcNow;
         public DateTimeOffset DueDate { get; set; }
         public DateTimeOffset? ReturnedAt { get; set; }
         public BorrowStatus Status { get; set; } = BorrowStatus.Borrowed;
